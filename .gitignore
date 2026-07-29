@@ -1,0 +1,14 @@
+target/
+allure-report/
+allure-results/
+test-output/
+Logs/
+Reports/
+Screenshots/
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+*.log
+.idea/

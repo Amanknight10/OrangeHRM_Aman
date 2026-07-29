@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+
+	<Properties>
+		<!-- Centralized log file path - change here to relocate logs -->
+		<Property name="LOG_PATH">./Logs</Property>
+		<Property name="LOG_FILE_NAME">automation.log</Property>
+		<Property name="LOG_PATTERN">
+			%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n
+		</Property>
+	</Properties>
+
+	<Appenders>
+
+		<!-- ============ CONSOLE APPENDER ============ -->
+		<!-- Prints real-time logs to the Eclipse/terminal console -->
+		<Console name="ConsoleAppender" target="SYSTEM_OUT">
+			<PatternLayout pattern="${LOG_PATTERN}" />
+		</Console>
+
+		<!-- ============ ROLLING FILE APPENDER ============ -->
+		<!-- Writes logs to file, rolls over daily or when size exceeds 10MB -->
+		<RollingFile name="FileAppender"
+			fileName="${LOG_PATH}/${LOG_FILE_NAME}"
+			filePattern="${LOG_PATH}/automation-%d{yyyy-MM-dd}-%i.log.gz">
+
+			<PatternLayout pattern="${LOG_PATTERN}" />
+
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+				<SizeBasedTriggeringPolicy size="10 MB" />
+			</Policies>
+
+			<DefaultRolloverStrategy max="10" />
+
+		</RollingFile>
+
+	</Appenders>
+
+	<Loggers>
+
+		<!-- Root logger - catches all logging in the framework unless
+		overridden -->
+		<Root level="INFO">
+			<AppenderRef ref="ConsoleAppender" />
+			<AppenderRef ref="FileAppender" />
+		</Root>
+
+		<!-- Reduce noise from Selenium's internal verbose logging -->
+		<Logger name="org.openqa.selenium" level="WARN" additivity="false">
+			<AppenderRef ref="ConsoleAppender" />
+			<AppenderRef ref="FileAppender" />
+		</Logger>
+
+	</Loggers>
+
+</Configuration>
